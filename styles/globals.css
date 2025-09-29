@@ -1,0 +1,802 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gradient-romantic: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-pink: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-sunset: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen,
+    Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Animação de corações flutuando */
+.floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.heart {
+  position: absolute;
+  color: rgba(236, 72, 153, 0.3);
+  animation: float-up 8s infinite linear;
+  font-size: 20px;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 20%; animation-delay: 1s; font-size: 16px; }
+.heart:nth-child(3) { left: 30%; animation-delay: 2s; font-size: 24px; }
+.heart:nth-child(4) { left: 40%; animation-delay: 3s; }
+.heart:nth-child(5) { left: 50%; animation-delay: 4s; font-size: 18px; }
+.heart:nth-child(6) { left: 60%; animation-delay: 5s; font-size: 22px; }
+.heart:nth-child(7) { left: 70%; animation-delay: 6s; }
+.heart:nth-child(8) { left: 80%; animation-delay: 7s; font-size: 16px; }
+.heart:nth-child(9) { left: 90%; animation-delay: 8s; font-size: 26px; }
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Gradientes personalizados */
+.gradient-romantic {
+  background: var(--gradient-romantic);
+}
+
+.gradient-pink {
+  background: var(--gradient-pink);
+}
+
+.gradient-sunset {
+  background: var(--gradient-sunset);
+}
+
+/* Texto com brilho */
+.text-glow {
+  text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+}
+
+/* Botão romântico */
+.btn-romantic {
+  @apply relative px-8 py-4 font-romantic text-xl text-white font-semibold rounded-full;
+  background: linear-gradient(45deg, #f093fb, #f5576c, #4facfe, #00f2fe);
+  background-size: 300% 300%;
+  animation: gradient-animation 4s ease infinite;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(245, 87, 108, 0.3);
+}
+
+.btn-romantic:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(245, 87, 108, 0.4);
+}
+
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card romântico */
+.card-romantic {
+  @apply bg-white/90 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/20;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+}
+
+/* Input romântico */
+.input-romantic {
+  @apply w-full px-4 py-3 rounded-2xl border-2 border-pink-200 focus:border-pink-400 focus:outline-none transition-all duration-300;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.input-romantic:focus {
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+}
+
+/* Upload de imagem */
+.upload-zone {
+  @apply border-2 border-dashed border-pink-300 rounded-2xl p-8 text-center cursor-pointer transition-all duration-300;
+  background: linear-gradient(135deg, rgba(252, 231, 243, 0.5), rgba(255, 255, 255, 0.5));
+}
+
+.upload-zone:hover {
+  @apply border-pink-400;
+  background: linear-gradient(135deg, rgba(252, 231, 243, 0.8), rgba(255, 255, 255, 0.8));
+}
+
+/* Contador de dias - Estilo Heartzzu */
+.counter-container {
+  @apply relative p-8 md:p-10 rounded-2xl;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s ease;
+}
+
+.counter-container:hover {
+  box-shadow: 
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+
+.counter-number {
+  @apply font-bold;
+  color: #1f2937;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+.counter-number:hover {
+  color: #ec4899;
+  transform: scale(1.02);
+}
+
+@keyframes gradient-flow {
+  0%, 100% { 
+    background-position: 0% 50%;
+  }
+  50% { 
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes number-glow {
+  0%, 100% { 
+    transform: scale(1);
+    text-shadow: 
+      0 2px 4px rgba(190, 24, 93, 0.3),
+      0 4px 8px rgba(190, 24, 93, 0.2);
+  }
+  50% { 
+    transform: scale(1.02);
+    text-shadow: 
+      0 2px 4px rgba(190, 24, 93, 0.5),
+      0 4px 8px rgba(190, 24, 93, 0.3),
+      0 8px 16px rgba(190, 24, 93, 0.2);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { 
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.3;
+    transform: scale(1.1);
+  }
+}
+
+/* Texto do contador - Estilo Heartzzu */
+.counter-label {
+  @apply text-gray-600;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.counter-sublabel {
+  @apply text-gray-500;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+}
+
+.counter-date {
+  @apply text-gray-400;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+/* Fotos tipo Story do Instagram */
+.story-photo {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.story-photo:hover {
+  transform: scale(1.02);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+
+.story-photo img {
+  transition: transform 0.3s ease;
+}
+
+.story-photo:hover img {
+  transform: scale(1.05);
+}
+
+/* Gradiente para destacar o conteúdo sobre a foto */
+.photo-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.1) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(0, 0, 0, 0.05) 100%
+  );
+}
+
+/* Relógio digital */
+.digital-clock {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+  background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(252,231,243,0.6));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: all 0.3s ease;
+}
+
+.digital-clock:hover {
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+/* Animação do separador */
+.clock-separator {
+  animation: pulse-separator 1s ease-in-out infinite;
+}
+
+@keyframes pulse-separator {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.3; }
+}
+
+/* Carrossel de fotos */
+.carousel-button {
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.carousel-button:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.carousel-indicator {
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.carousel-indicator:hover {
+  transform: scale(1.2);
+}
+
+/* Player de música customizado */
+.music-player-container {
+  transition: all 0.3s ease;
+}
+
+.music-player-container:hover {
+  transform: translateY(-2px);
+}
+
+/* Thumbnail hover effect */
+.music-thumbnail {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.music-thumbnail:hover {
+  transform: scale(1.02);
+}
+
+.music-thumbnail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(236, 72, 153, 0.1), rgba(245, 87, 108, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.music-thumbnail:hover::before {
+  opacity: 1;
+}
+
+/* Botão de play pulsante */
+.play-button {
+  animation: pulse-play 2s ease-in-out infinite;
+}
+
+@keyframes pulse-play {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+  }
+}
+
+/* Loading spinner para o player */
+.music-loading {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Animação das ondas musicais */
+@keyframes musicPulse {
+  0%, 100% {
+    transform: scaleY(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scaleY(1.8);
+    opacity: 1;
+  }
+}
+
+/* Player estilo Spotify - Paleta Rosa */
+.spotify-card {
+  position: relative;
+  width: 100%;
+  max-width: min(600px, calc(100vw - 32px));
+  height: 130px;
+  background: linear-gradient(135deg, #4a4a4a 0%, #2d2d2d 100%);
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 8px 32px rgba(236, 72, 153, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.top {
+  position: relative;
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.pfp {
+  position: relative;
+  top: 5px;
+  left: 5px;
+  height: 40px;
+  width: 40px;
+  background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(236, 72, 153, 0.2);
+}
+
+.music-icon {
+  font-size: 16px;
+  color: #ec4899;
+}
+
+.title-1 {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin-left: 5px;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.2;
+}
+
+.title-2 {
+  color: #fce7f3;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: -5px;
+  margin-left: 5px;
+  font-family: 'Inter', sans-serif;
+}
+
+@media (max-width: 640px) {
+  .title-1 {
+    font-size: 16px;
+  }
+  .title-2 {
+    font-size: 12px;
+  }
+}
+
+.time {
+  width: 90%;
+  background-color: #5e5e5e;
+  height: 6px;
+  border-radius: 3px;
+  position: absolute;
+  left: 5%;
+  bottom: 21px;
+}
+
+.elapsed {
+  width: 42%;
+  background: linear-gradient(90deg, #ec4899, #f472b6);
+  height: 100%;
+  border-radius: 3px;
+}
+
+.controls {
+  color: white;
+  display: flex;
+  position: absolute;
+  bottom: 30px;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 0 40px;
+}
+
+@media (max-width: 640px) {
+  .controls {
+    padding: 0 20px;
+    gap: 15px;
+  }
+}
+
+.volume {
+  height: 100%;
+  width: 50px;
+  margin-right: 2px;
+}
+
+.air {
+  height: 100%;
+  width: 54px;
+}
+
+.controls svg {
+  cursor: pointer;
+  transition: 0.1s;
+  margin-bottom: 5px;
+}
+
+.controls svg:hover {
+  color: #ec4899;
+}
+
+.volume {
+  opacity: 0;
+  position: relative;
+  transition: 0.2s;
+}
+
+.volume .slider {
+  height: 4px;
+  background-color: #5e5e5e;
+  width: 80%;
+  border-radius: 2px;
+  margin-top: 8px;
+  margin-left: 10%;
+}
+
+.volume .slider .pink {
+  background: linear-gradient(90deg, #ec4899, #f472b6);
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.volume .circle {
+  background-color: white;
+  height: 6px;
+  width: 6px;
+  border-radius: 3px;
+  position: absolute;
+  right: 20%;
+  top: 60%;
+}
+
+.volume_button:hover ~ .volume {
+  opacity: 1;
+}
+
+.timetext {
+  color: #fce7f3;
+  font-size: 10px;
+  position: absolute;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+}
+
+.time_now {
+  bottom: 8px;
+  left: 15px;
+}
+
+.time_full {
+  bottom: 8px;
+  right: 14px;
+}
+
+.playing {
+  display: flex;
+  position: relative;
+  justify-content: center;
+  gap: 1px;
+  width: 30px;
+  height: 20px;
+}
+
+.pinkline {
+  background: linear-gradient(to top, #ec4899, #f472b6);
+  height: 20px;
+  width: 2px;
+  position: relative;
+  transform-origin: bottom;
+  border-radius: 1px;
+}
+
+.line-1 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.2s;
+}
+
+.line-2 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.5s;
+}
+
+.line-3 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.6s;
+}
+
+.line-4 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0s;
+}
+
+.line-5 {
+  animation: infinite playing 1s ease-in-out;
+  animation-delay: 0.4s;
+}
+
+@keyframes playing {
+  0% {
+    transform: scaleY(0.1);
+  }
+  33% {
+    transform: scaleY(0.6);
+  }
+  66% {
+    transform: scaleY(0.9);
+  }
+  100% {
+    transform: scaleY(0.1);
+  }
+}
+
+
+/* Animação de pulso suave */
+.pulse-soft {
+  animation: pulse-soft 2s infinite;
+}
+
+/* Animações customizadas para elementos visuais */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-12deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Gradientes mais suaves e bonitos */
+.bg-gradient-magical {
+  background: linear-gradient(135deg, 
+    rgba(236, 72, 153, 0.1) 0%, 
+    rgba(168, 85, 247, 0.1) 25%, 
+    rgba(244, 114, 182, 0.1) 50%, 
+    rgba(139, 69, 238, 0.1) 75%, 
+    rgba(236, 72, 153, 0.1) 100%);
+}
+
+/* Efeito de brilho hover */
+.glow-hover:hover {
+  box-shadow: 
+    0 0 20px rgba(236, 72, 153, 0.3),
+    0 0 40px rgba(236, 72, 153, 0.2),
+    0 0 60px rgba(236, 72, 153, 0.1);
+  transform: translateY(-2px);
+  transition: all 0.3s ease;
+}
+
+/* Texto com gradiente animado */
+.text-gradient-animated {
+  background: linear-gradient(
+    45deg,
+    #ec4899,
+    #8b5cf6,
+    #f472b6,
+    #a855f7,
+    #ec4899
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 3s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Cards com efeito glassmorphism melhorado */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 0 20px rgba(236, 72, 153, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Partículas flutuantes */
+.floating-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, rgba(236, 72, 153, 0.8) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float-up 8s linear infinite;
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.8; }
+}
+
+/* Efeito de brilho nos textos */
+.shimmer {
+  background: linear-gradient(90deg, #f093fb, #f5576c, #4facfe, #00f2fe);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Loading spinner romântico */
+.loading-heart {
+  display: inline-block;
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.loading-heart div {
+  position: absolute;
+  top: 13px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #f5576c;
+  animation: loading-heart 1.2s linear infinite;
+}
+
+.loading-heart div:nth-child(1) { animation-delay: 0s; }
+.loading-heart div:nth-child(2) { animation-delay: -0.1s; }
+.loading-heart div:nth-child(3) { animation-delay: -0.2s; }
+
+@keyframes loading-heart {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}

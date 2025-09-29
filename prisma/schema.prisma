@@ -1,0 +1,30 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model LoveSite {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  coupleName String  // Nome do casal
+  imageUrl1 String   // Primeira imagem (obrigatória)
+  imageUrl2 String?  // Segunda imagem (opcional)
+  imageUrl3 String?  // Terceira imagem (opcional)
+  musicUrl  String
+  text      String
+  startDate DateTime
+  paid      Boolean  @default(false)
+  published Boolean  @default(false)
+  asaasPaymentId String? // ID do pagamento no Asaas
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("love_sites")
+}
