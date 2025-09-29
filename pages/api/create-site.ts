@@ -94,7 +94,7 @@ export default async function handler(
       message: 'Site criado com sucesso!' 
     })
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Erro ao criar site:', error)
     res.status(500).json({ error: 'Erro interno do servidor' })
   }

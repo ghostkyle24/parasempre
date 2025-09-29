@@ -76,7 +76,7 @@ export default async function handler(
 
     res.status(200).json({ success: true, processed: paymentData.status === 'RECEIVED' || paymentData.status === 'CONFIRMED' })
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Erro no webhook do Asaas:', error)
     res.status(500).json({ error: 'Erro interno do servidor' })
   }

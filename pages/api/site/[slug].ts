@@ -51,7 +51,7 @@ export default async function handler(
         }
       })
 
-    } catch (error) {
+    } catch (error: any) {
       console.error('Erro ao buscar site:', error)
       res.status(500).json({ error: 'Erro interno do servidor' })
     }

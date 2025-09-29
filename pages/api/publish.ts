@@ -81,7 +81,7 @@ export default async function handler(
       error: 'Pagamento necessário para publicar o site' 
     })
 
-  } catch (error) {
+  } catch (error: any) {
     console.error('Erro ao publicar site:', error)
     res.status(500).json({ error: 'Erro interno do servidor' })
   }
