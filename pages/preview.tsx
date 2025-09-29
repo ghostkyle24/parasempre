@@ -280,7 +280,7 @@ export default function Preview({ site }: PreviewProps) {
                     >
                       <div className="w-64 h-80 md:w-72 md:h-[22rem] rounded-3xl shadow-2xl border-4 border-white story-photo">
                         <img 
-                          src={availableImages[0]} 
+                          src={availableImages[0] || ''} 
                           alt={`${site.coupleName} - Foto Principal`}
                           className="w-full h-full object-cover object-center"
                         />
@@ -314,7 +314,7 @@ export default function Preview({ site }: PreviewProps) {
                           >
                             <motion.img 
                               key={currentImageIndex}
-                              src={availableImages[currentImageIndex]} 
+                              src={availableImages[currentImageIndex] || ''} 
                               alt={`${site.coupleName} - Foto ${currentImageIndex + 1}`}
                               className="w-full h-full object-cover object-center"
                               initial={{ opacity: 0 }}
