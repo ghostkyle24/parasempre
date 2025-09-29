@@ -135,7 +135,7 @@ export default function LoveSitePage({ site }: LoveSitePageProps) {
         <meta name="description" content={`Site romântico de ${site.coupleName}. ${site.text.substring(0, 160)}...`} />
         <meta property="og:title" content={`${site.coupleName} ❤️`} />
         <meta property="og:description" content={site.text.substring(0, 160)} />
-        <meta property="og:image" content={site.imageUrl} />
+        <meta property="og:image" content={site.imageUrl1} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
