@@ -47,7 +47,7 @@ export default function Home() {
     {
       names: "Ana e Pedro", 
       time: "2 dias atrás",
-      text: "Com a EuTeAmo, pude expressar meu amor de um jeito totalmente diferente. Adorei criar uma página só para nós dois.",
+      text: "Com a Rubell, pude expressar meu amor de um jeito totalmente diferente. Adorei criar uma página só para nós dois.",
       avatar: "/2.webp"
     },
     {
@@ -71,7 +71,7 @@ export default function Home() {
     {
       names: "Vanessa e Ricardo",
       time: "1 semana atrás",
-      text: "EuTeAmo tornou nosso relacionamento ainda mais especial. Ele amou a surpresa cheia de memórias.",
+      text: "Rubell tornou nosso relacionamento ainda mais especial. Ele amou a surpresa cheia de memórias.",
       avatar: "/1.webp"
     },
     {
@@ -96,12 +96,12 @@ export default function Home() {
 
   const faqs = [
     {
-      question: "O que é o EuTeAmo?",
-      answer: "O EuTeAmo é uma plataforma que permite criar páginas românticas personalizadas para pessoas especiais, com fotos, música, contador de tempo e muito mais."
+      question: "O que é a Rubell?",
+      answer: "A Rubell é uma plataforma que permite criar páginas românticas personalizadas para pessoas especiais, com fotos, música, contador de tempo e muito mais."
     },
     {
-      question: "Como posso criar uma página personalizada?",
-      answer: "É muito simples! Clique em 'Criar minha página', preencha as informações do casal, faça o upload das fotos, adicione a música e texto especial, e pronto!"
+      question: "Como posso criar uma página personalizada na Rubell?",
+      answer: "O processo é simples: preencha o formulário com os dados do casal, faça o upload das fotos, adicione a URL da música, escreva um texto romântico e a data de início do relacionamento. Em seguida, visualize a prévia e finalize o pagamento."
     },
     {
       question: "O que está incluído na minha página?",
@@ -124,7 +124,7 @@ export default function Home() {
   return (
     <>
       <Head>
-        <title>EuTeAmo - Declare seu amor com uma página personalizada</title>
+        <title>Rubell ❤️ - Declare seu amor com uma página personalizada</title>
         <meta name="description" content="Crie uma página romântica personalizada para quem você ama. Fotos, música especial e contador de tempo juntos. Apenas R$ 14,90!" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
@@ -610,7 +610,7 @@ export default function Home() {
                 Avaliações
               </h2>
               <p className="text-xl text-pink-100">
-                O que nossos clientes estão dizendo sobre o EuTeAmo
+                O que nossos clientes estão dizendo sobre a Rubell
               </p>
               <p className="text-pink-200 mt-2">
                 Avaliações de clientes que já utilizaram nossos serviços e tiveram uma experiência incrível.
@@ -707,7 +707,7 @@ export default function Home() {
                 Perguntas Frequentes
               </p>
               <p className="text-pink-200">
-                Aqui estão algumas perguntas frequentes para ajudar você a entender melhor o EuTeAmo. 
+                Aqui estão algumas perguntas frequentes para ajudar você a entender melhor a Rubell. 
                 Caso tenha alguma dúvida, entre em contato conosco.
               </p>
             </motion.div>
@@ -814,7 +814,7 @@ export default function Home() {
             Feito com muito ❤️ para casais apaixonados
           </p>
           <p className="text-white/60 text-sm mt-2">
-            © 2024 EuTeAmo. Todos os direitos reservados.
+            © 2024 Rubell. Todos os direitos reservados.
           </p>
         </div>
       </footer>

@@ -131,7 +131,7 @@ export default function LoveSitePage({ site }: LoveSitePageProps) {
   return (
     <>
       <Head>
-        <title>{site.coupleName} ❤️ - Site do Amor</title>
+        <title>{site.coupleName} ❤️ - Rubell</title>
         <meta name="description" content={`Site romântico de ${site.coupleName}. ${site.text.substring(0, 160)}...`} />
         <meta property="og:title" content={`${site.coupleName} ❤️`} />
         <meta property="og:description" content={site.text.substring(0, 160)} />
